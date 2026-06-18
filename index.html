@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Nord Studio — Bespoke websites and brand identities for ambitious founders. Custom-coded, mobile-first, built to convert." />
+  <title>Nord Studio — We Make Brands Impossible to Ignore</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #070707;
+      --s1:     #0d0d0d;
+      --s2:     #131313;
+      --s3:     #1b1b1b;
+      --lime:   #c8ff00;
+      --fg:     #f0f0f0;
+      --fg2:    rgba(240,240,240,0.56);
+      --fg3:    rgba(240,240,240,0.28);
+      --border: rgba(240,240,240,0.07);
+      --r:      14px;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden; max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px;
+      background: rgba(7,7,7,0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .n-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1.1rem; letter-spacing: -0.01em;
+      color: var(--fg); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .n-logo-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--lime);
+    }
+    .n-book {
+      font-size: 0.76rem; font-weight: 600;
+      color: var(--bg); background: var(--lime);
+      padding: 9px 20px; border-radius: 100px;
+      text-decoration: none; white-space: nowrap;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 58px 20px 52px;
+      position: relative; overflow: hidden;
+    }
+    /* subtle radial glow top-right */
+    .hero::before {
+      content: '';
+      position: absolute; top: -20%; right: -20%;
+      width: 70vw; height: 70vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,255,0,0.045) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .h-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--fg3);
+      margin-bottom: 24px;
+    }
+    .h-label-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--lime); opacity: 0.8;
+    }
+
+    .h-heading {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(3.2rem, 13vw, 7.5rem);
+      line-height: 0.9; letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .h-line { display: block; overflow: hidden; line-height: 1.05; }
+    .h-word { display: block; }
+    .hl { color: var(--lime); }
+
+    .h-sub {
+      font-size: 0.95rem; font-weight: 300; color: var(--fg2);
+      line-height: 1.75; max-width: 320px; margin-bottom: 32px;
+    }
+
+    .h-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .btn-primary {
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--bg); background: var(--lime);
+      padding: 14px 26px; border-radius: 100px;
+      text-decoration: none; white-space: nowrap;
+    }
+    .btn-ghost {
+      font-size: 0.88rem; font-weight: 500; color: var(--fg2);
+      padding: 14px 20px; border-radius: 100px;
+      text-decoration: none; border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* proof badges */
+    .h-proof {
+      display: flex; flex-wrap: wrap; gap: 16px;
+    }
+    .h-badge {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.72rem; font-weight: 400; color: var(--fg3);
+    }
+    .h-badge-check {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 1px solid rgba(200,255,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.55rem; color: var(--lime);
+      flex-shrink: 0;
+    }
+
+    /* ── CLIENT SCROLL ── */
+    .clients {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0; background: var(--s1);
+    }
+    .cl-track {
+      display: flex; width: max-content;
+      animation: clmq 32s linear infinite;
+    }
+    .cl-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--fg3); padding: 0 32px; white-space: nowrap;
+      display: flex; align-items: center; gap: 32px;
+    }
+    .cl-name::after { content: '·'; color: var(--lime); opacity: 0.6; }
+    @keyframes clmq {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SHARED SECTION ── */
+    .sec { padding: 80px 20px; }
+    .sec-label {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--fg3);
+      margin-bottom: 32px;
+    }
+    .sec-h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 8vw, 4.2rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+      margin-bottom: 48px;
+    }
+    .sec-h2 em { font-style: normal; color: var(--lime); }
+
+    /* ── WORK CARDS ── */
+    .work-sec { background: var(--bg); }
+    .work-intro {
+      margin-bottom: 36px;
+    }
+    .work-intro-head {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: 0.92; letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .work-intro-head em { font-style: normal; color: var(--lime); }
+    .work-intro-sub {
+      font-size: 0.88rem; color: var(--fg3); font-weight: 400;
+    }
+
+    .wgrid { display: flex; flex-direction: column; gap: 8px; }
+
+    .wc {
+      display: block; text-decoration: none;
+      position: relative; overflow: hidden; border-radius: var(--r);
+    }
+    .wc-photo {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(0.25,0,0,1);
+    }
+    .wc:hover .wc-photo,
+    .wc:active .wc-photo { transform: scale(1.03); }
+    .wc-over {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(3,3,3,0.97) 0%, rgba(3,3,3,0.28) 50%, rgba(3,3,3,0.04) 100%);
+    }
+    .wc-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 18px; }
+    .wc-cat {
+      font-size: 0.58rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(200,255,0,0.7); margin-bottom: 6px;
+    }
+    .wc-name {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1; color: #fff;
+    }
+    .wc-arr {
+      position: absolute; top: 14px; right: 14px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6); font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .wc:hover .wc-arr { background: var(--lime); border-color: var(--lime); color: var(--bg); }
+
+    .wc-feat { aspect-ratio: 3/2; }
+    .wpair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .wc-sm { aspect-ratio: 3/4; }
+    .wc-sm .wc-name { font-size: 1.05rem; }
+    .wc-sm .wc-body { padding: 14px 13px; }
+    .wc-sm .wc-arr { width: 28px; height: 28px; font-size: 0.78rem; top: 10px; right: 10px; }
+
+    /* ── PROCESS ── */
+    .process-sec { background: var(--s1); }
+    .process-steps { display: flex; flex-direction: column; gap: 0; }
+    .ps {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 48px 1fr; gap: 16px;
+    }
+    .ps:first-child { border-top: 1px solid var(--border); }
+    .ps-num {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.08em; color: var(--lime);
+      padding-top: 3px;
+    }
+    .ps-title {
+      font-size: 1.1rem; font-weight: 600; color: var(--fg);
+      margin-bottom: 8px; letter-spacing: -0.01em;
+    }
+    .ps-desc {
+      font-size: 0.82rem; font-weight: 300; color: var(--fg2); line-height: 1.75;
+    }
+
+    /* ── ABOUT + TESTIMONIAL ── */
+    .about-sec { background: var(--bg); }
+    .about-body {
+      font-size: 1rem; font-weight: 300; color: var(--fg2);
+      line-height: 1.82; margin-bottom: 36px;
+      max-width: 520px;
+    }
+    .about-body strong { color: var(--fg); font-weight: 500; }
+
+    .differentials { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; }
+    .diff-row {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .diff-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--s3); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; flex-shrink: 0;
+    }
+    .diff-title { font-size: 0.88rem; font-weight: 600; color: var(--fg); margin-bottom: 3px; }
+    .diff-sub { font-size: 0.78rem; font-weight: 300; color: var(--fg3); line-height: 1.55; }
+
+    .testimonial {
+      background: var(--s2); border-radius: var(--r);
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .testimonial::before {
+      content: '"';
+      position: absolute; top: 16px; right: 22px;
+      font-family: 'Syne', sans-serif; font-size: 3rem;
+      color: rgba(200,255,0,0.12); line-height: 1;
+      pointer-events: none;
+    }
+    .t-quote {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.82;
+      color: var(--fg2); margin-bottom: 20px;
+    }
+    .t-quote em { font-style: normal; color: var(--fg); font-weight: 500; }
+    .t-meta { display: flex; align-items: center; gap: 12px; }
+    .t-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--s3); border: 1px solid var(--border);
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 600; color: var(--fg3);
+    }
+    .t-name { font-size: 0.78rem; font-weight: 600; color: var(--fg); margin-bottom: 2px; }
+    .t-role { font-size: 0.7rem; color: var(--fg3); }
+
+    /* ── CTA ── */
+    .cta-sec {
+      background: var(--lime);
+      padding: 72px 20px 80px;
+    }
+    .cta-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,0,0,0.08); border-radius: 100px;
+      padding: 5px 14px; margin-bottom: 28px;
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(0,0,0,0.55);
+    }
+    .cta-eyebrow-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(0,0,0,0.45);
+      animation: blink2 2s ease-in-out infinite;
+    }
+    @keyframes blink2 { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .cta-h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2.6rem, 11vw, 5.5rem);
+      line-height: 0.9; letter-spacing: -0.04em;
+      color: var(--bg); margin-bottom: 20px;
+    }
+    .cta-sub {
+      font-size: 0.92rem; color: rgba(0,0,0,0.52);
+      line-height: 1.72; margin-bottom: 36px;
+    }
+    .cta-btns { display: flex; flex-direction: column; gap: 11px; }
+    .btn-cta-dark {
+      font-size: 0.92rem; font-weight: 600;
+      color: var(--lime); background: var(--bg);
+      padding: 17px 28px; border-radius: 100px;
+      text-decoration: none; text-align: center; display: block;
+    }
+    .btn-cta-ghost {
+      font-size: 0.92rem; font-weight: 600;
+      color: rgba(0,0,0,0.65); background: transparent;
+      padding: 17px 28px; border-radius: 100px;
+      text-decoration: none; text-align: center; display: block;
+      border: 1.5px solid rgba(0,0,0,0.18);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--s1); padding: 32px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .ft-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .ft-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1rem; color: var(--fg); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ft-logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+    .ft-email { font-size: 0.75rem; color: var(--fg3); text-decoration: none; }
+    .ft-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .ft-copy { font-size: 0.68rem; color: var(--fg3); }
+    .ft-tagline { font-size: 0.68rem; color: rgba(200,255,0,0.25); }
+
+    /* ── FLOATING CTA ── */
+    #fcta {
+      position: fixed; bottom: 24px; right: 20px; z-index: 300;
+      font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: var(--bg); background: var(--lime);
+      padding: 12px 22px; border-radius: 100px;
+      text-decoration: none; white-space: nowrap;
+      box-shadow: 0 4px 24px rgba(200,255,0,0.22);
+      transform: translateY(80px); opacity: 0; pointer-events: none;
+      transition: transform 0.44s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
+    }
+    #fcta.show { transform: translateY(0); opacity: 1; pointer-events: all; }
+
+    /* ── REVEAL ── */
+    [data-js] .rv { transition: opacity 0.6s ease, transform 0.6s ease; }
+    [data-js] .rv.hidden { opacity: 0; transform: translateY(18px); }
+
+    /* ── DESKTOP ── */
+    @media (min-width: 768px) {
+      .sec { padding: 100px 40px; }
+      .wc-feat { aspect-ratio: 16/7; }
+      .wc-name { font-size: 2rem; }
+      .wc-sm .wc-name { font-size: 1.25rem; }
+      .differentials { flex-direction: row; flex-wrap: wrap; }
+      .diff-row { flex-basis: calc(50% - 8px); }
+    }
+    @media (min-width: 1100px) {
+      .sec { padding: 110px 60px; }
+      .wgrid, .work-intro { max-width: 1280px; margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#contact" id="fcta">Book a Call →</a>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="n-logo">
+      <div class="n-logo-dot"></div>
+      Nord Studio
+    </a>
+    <a href="#contact" class="n-book">Book a Free Call</a>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="h-label">
+      <div class="h-label-dot"></div>
+      Digital Design Studio · Est. 2021
+    </div>
+
+    <h1 class="h-heading">
+      <span class="h-line"><span class="h-word">We make</span></span>
+      <span class="h-line"><span class="h-word">brands</span></span>
+      <span class="h-line"><span class="h-word">impossible</span></span>
+      <span class="h-line"><span class="h-word">to <em class="hl">ignore.</em></span></span>
+    </h1>
+
+    <p class="h-sub">Bespoke websites and brand identities for ambitious founders. No templates. No page builders. Built to convert.</p>
+
+    <div class="h-actions">
+      <a href="#work" class="btn-primary">View Our Work</a>
+      <a href="#contact" class="btn-ghost">Book a Free Call</a>
+    </div>
+
+    <div class="h-proof">
+      <div class="h-badge">
+        <div class="h-badge-check">✓</div>
+        9 live client projects
+      </div>
+      <div class="h-badge">
+        <div class="h-badge-check">✓</div>
+        First concepts in 5 days
+      </div>
+      <div class="h-badge">
+        <div class="h-badge-check">✓</div>
+        Free strategy call
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT NAME SCROLL -->
+  <div class="clients">
+    <div class="cl-track">
+      <span class="cl-name">Maison</span>
+      <span class="cl-name">GreenRoots</span>
+      <span class="cl-name">PulseClinic</span>
+      <span class="cl-name">Nomad Gear</span>
+      <span class="cl-name">Velvet</span>
+      <span class="cl-name">TechDrop</span>
+      <span class="cl-name">Lena Marsh</span>
+      <span class="cl-name">Sofia Reed</span>
+      <span class="cl-name">Omar Designs</span>
+      <span class="cl-name">Maison</span>
+      <span class="cl-name">GreenRoots</span>
+      <span class="cl-name">PulseClinic</span>
+      <span class="cl-name">Nomad Gear</span>
+      <span class="cl-name">Velvet</span>
+      <span class="cl-name">TechDrop</span>
+      <span class="cl-name">Lena Marsh</span>
+      <span class="cl-name">Sofia Reed</span>
+      <span class="cl-name">Omar Designs</span>
+    </div>
+  </div>
+
+  <!-- ═══ WORK ═══ -->
+  <section class="sec work-sec" id="work">
+    <div class="work-intro">
+      <div class="sec-label">Selected Work</div>
+      <div class="work-intro-head">9 projects.<br><em>9 verticals.</em></div>
+      <div class="work-intro-sub">Every project custom-built. Every client still with us.</div>
+    </div>
+
+    <div class="wgrid">
+
+      <!-- Maison — featured -->
+      <a href="maison.html" class="wc wc-feat rv" data-reveal>
+        <img class="wc-photo" src="https://images.unsplash.com/photo-1618219944342-824e40a13285?w=900&q=82" alt="Maison — Luxury Interior Design" loading="lazy">
+        <div class="wc-over"></div>
+        <div class="wc-body">
+          <div class="wc-cat">Luxury Interior Design</div>
+          <div class="wc-name">Maison</div>
+        </div>
+        <div class="wc-arr">→</div>
+      </a>
+
+      <!-- GreenRoots + PulseClinic -->
+      <div class="wpair rv" data-reveal>
+        <a href="greenroots.html" class="wc wc-sm">
+          <img class="wc-photo" src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=600&q=80" alt="GreenRoots" loading="lazy">
+          <div class="wc-over"></div>
+          <div class="wc-body">
+            <div class="wc-cat">Organic Delivery</div>
+            <div class="wc-name">GreenRoots</div>
+          </div>
+          <div class="wc-arr">→</div>
+        </a>
+        <a href="pulseclinic.html" class="wc wc-sm">
+          <img class="wc-photo" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="PulseClinic" loading="lazy">
+          <div class="wc-over"></div>
+          <div class="wc-body">
+            <div class="wc-cat">Healthcare</div>
+            <div class="wc-name">PulseClinic</div>
+          </div>
+          <div class="wc-arr">→</div>
+        </a>
+      </div>
+
+      <!-- Nomad Gear — featured -->
+      <a href="nomad-gear.html" class="wc wc-feat rv" data-reveal>
+        <img class="wc-photo" src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=900&q=82" alt="Nomad Gear — Outdoor Apparel" loading="lazy">
+        <div class="wc-over"></div>
+        <div class="wc-body">
+          <div class="wc-cat">Outdoor Gear &amp; Apparel</div>
+          <div class="wc-name">Nomad Gear</div>
+        </div>
+        <div class="wc-arr">→</div>
+      </a>
+
+      <!-- Omar + Velvet -->
+      <div class="wpair rv" data-reveal>
+        <a href="omar-designs.html" class="wc wc-sm">
+          <img class="wc-photo" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Omar Designs" loading="lazy">
+          <div class="wc-over"></div>
+          <div class="wc-body">
+            <div class="wc-cat">Graphic Design</div>
+            <div class="wc-name">Omar Designs</div>
+          </div>
+          <div class="wc-arr">→</div>
+        </a>
+        <a href="velvet.html" class="wc wc-sm">
+          <img class="wc-photo" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&q=80" alt="Velvet" loading="lazy">
+          <div class="wc-over"></div>
+          <div class="wc-body">
+            <div class="wc-cat">Luxury Skincare</div>
+            <div class="wc-name">Velvet</div>
+          </div>
+          <div class="wc-arr">→</div>
+        </a>
+      </div>
+
+      <!-- TechDrop — featured -->
+      <a href="techdrop.html" class="wc wc-feat rv" data-reveal>
+        <img class="wc-photo" src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=82" alt="TechDrop — Consumer Electronics" loading="lazy">
+        <div class="wc-over"></div>
+        <div class="wc-body">
+          <div class="wc-cat">Consumer Electronics</div>
+          <div class="wc-name">TechDrop</div>
+        </div>
+        <div class="wc-arr">→</div>
+      </a>
+
+      <!-- Lena + Sofia -->
+      <div class="wpair rv" data-reveal>
+        <a href="lena-marsh.html" class="wc wc-sm">
+          <img class="wc-photo" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80" alt="Lena Marsh Photography" loading="lazy">
+          <div class="wc-over"></div>
+          <div class="wc-body">
+            <div class="wc-cat">Photography</div>
+            <div class="wc-name">Lena Marsh</div>
+          </div>
+          <div class="wc-arr">→</div>
+        </a>
+        <a href="sofia-reed.html" class="wc wc-sm">
+          <img class="wc-photo" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Sofia Reed Architecture" loading="lazy">
+          <div class="wc-over"></div>
+          <div class="wc-body">
+            <div class="wc-cat">Architecture</div>
+            <div class="wc-name">Sofia Reed</div>
+          </div>
+          <div class="wc-arr">→</div>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ PROCESS ═══ -->
+  <section class="sec process-sec" id="process">
+    <div class="sec-label">How We Work</div>
+    <h2 class="sec-h2">Simple.<br>Fast. <em>Honest.</em></h2>
+
+    <div class="process-steps">
+      <div class="ps rv" data-reveal>
+        <div class="ps-num">01</div>
+        <div>
+          <div class="ps-title">Free Strategy Call</div>
+          <p class="ps-desc">30 minutes. No pitch deck, no sales pressure. We dig into your goals, your competitors, and what makes you genuinely different. You leave with clarity whether we work together or not.</p>
+        </div>
+      </div>
+      <div class="ps rv" data-reveal>
+        <div class="ps-num">02</div>
+        <div>
+          <div class="ps-title">Design Sprint</div>
+          <p class="ps-desc">First concepts in 5 working days. We move fast, show our thinking, and iterate until it's exactly right. No vague rounds of revisions — just direct collaboration with the person building your site.</p>
+        </div>
+      </div>
+      <div class="ps rv" data-reveal>
+        <div class="ps-num">03</div>
+        <div>
+          <div class="ps-title">Build &amp; Launch</div>
+          <p class="ps-desc">Everything is hand-coded — no WordPress, no page builders, no bloated plugins. Your site loads fast, looks perfect on every screen, and is fully yours to own. We stay on for support post-launch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT + PROOF ═══ -->
+  <section class="sec about-sec" id="about">
+    <div class="sec-label">The Studio</div>
+    <h2 class="sec-h2">Small by<br><em>design.</em></h2>
+
+    <p class="about-body rv" data-reveal>
+      Nord Studio is a boutique digital design studio. We work with a <strong>select few clients at a time</strong> — because we believe great work requires real attention. Every project gets the senior designer. Every call gets the person who built the thing. No account managers, no handoffs, no surprises.
+    </p>
+
+    <div class="differentials rv" data-reveal>
+      <div class="diff-row">
+        <div class="diff-icon">⚡</div>
+        <div>
+          <div class="diff-title">Custom-coded</div>
+          <div class="diff-sub">No templates or page builders. Everything is hand-built for performance.</div>
+        </div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-icon">📱</div>
+        <div>
+          <div class="diff-title">Mobile-first</div>
+          <div class="diff-sub">Your customers are on their phones. We design for that reality first.</div>
+        </div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-icon">📈</div>
+        <div>
+          <div class="diff-title">Built to convert</div>
+          <div class="diff-sub">Every layout decision is made with your business goal in mind.</div>
+        </div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-icon">🤝</div>
+        <div>
+          <div class="diff-title">Direct access</div>
+          <div class="diff-sub">You always speak to the designer. Not an account manager.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial rv" data-reveal>
+      <p class="t-quote">"Nord Studio transformed our brand completely. Our website went from looking like everyone else to something that <em>stops people mid-scroll.</em> Enquiries tripled in two months. I wish I'd found them sooner."</p>
+      <div class="t-meta">
+        <div class="t-avatar">IF</div>
+        <div>
+          <div class="t-name">Isabelle Fontaine</div>
+          <div class="t-role">Founder, Maison Studio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="cta-sec" id="contact">
+    <div class="cta-eyebrow">
+      <div class="cta-eyebrow-dot"></div>
+      Now taking enquiries
+    </div>
+    <h2 class="cta-h2">Ready to<br>stand out?</h2>
+    <p class="cta-sub">We take on a small number of new projects each month to keep quality high. Tell us about yours — we'll reply within 48 hours with honest thoughts and clear pricing.</p>
+    <div class="cta-btns">
+      <a href="mailto:hello@nordstudio.co" class="btn-cta-dark">hello@nordstudio.co ↗</a>
+      <a href="https://wa.me/447700900000" class="btn-cta-ghost">Message on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-row">
+      <a href="#" class="ft-logo">
+        <div class="ft-logo-dot"></div>
+        Nord Studio
+      </a>
+      <a href="mailto:hello@nordstudio.co" class="ft-email">hello@nordstudio.co</a>
+    </div>
+    <div class="ft-bottom">
+      <span class="ft-copy">© 2024 Nord Studio</span>
+      <span class="ft-tagline">Built by us. Obviously.</span>
+    </div>
+  </footer>
+
+  <script>
+  // JS active flag
+  document.documentElement.setAttribute('data-js','1');
+
+  // Hero word slide-up
+  (function(){
+    var words = document.querySelectorAll('.h-word');
+    var fades = document.querySelectorAll('.h-label,.h-sub,.h-actions,.h-proof');
+    words.forEach(function(w){ w.style.transform='translateY(105%)'; });
+    fades.forEach(function(el){ el.style.opacity='0'; });
+    requestAnimationFrame(function(){
+      words.forEach(function(w,i){
+        w.style.transition='transform 0.78s cubic-bezier(0.16,1,0.3,1) '+(50+i*110)+'ms';
+        w.style.transform='translateY(0)';
+      });
+      var delay = words.length*110+260;
+      fades.forEach(function(el,i){
+        el.style.transition='opacity 0.65s ease '+(delay+i*55)+'ms';
+        el.style.opacity='1';
+      });
+    });
+  })();
+
+  // Scroll reveal
+  (function(){
+    if(!('IntersectionObserver' in window)) return;
+    var els = document.querySelectorAll('[data-reveal]');
+    els.forEach(function(el){ el.classList.add('hidden'); });
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.remove('hidden'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    els.forEach(function(el){ obs.observe(el); });
+  })();
+
+  // Float CTA
+  (function(){
+    var btn  = document.getElementById('fcta');
+    var hero = document.querySelector('.hero');
+    if(!btn||!hero||!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(entries){
+      btn.classList.toggle('show', !entries[0].isIntersecting);
+    }, { threshold: 0.2 }).observe(hero);
+  })();
+  </script>
+</body>
+</html>

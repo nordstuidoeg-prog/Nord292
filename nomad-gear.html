@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nomad Gear — Nord Studio Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #070707; --s1: #0d0d0d; --s2: #131313; --s3: #1b1b1b;
+      --lime: #c8ff00; --fg: #f0f0f0;
+      --fg2: rgba(240,240,240,0.56); --fg3: rgba(240,240,240,0.28);
+      --border: rgba(240,240,240,0.07); --r: 14px;
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg);
+      overflow-x: hidden; max-width: 100%; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 58px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; background: rgba(7,7,7,0.92); border-bottom: 1px solid var(--border); }
+    .n-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+      color: var(--fg); display: flex; align-items: center; gap: 6px; }
+    .n-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+    .n-cta { font-size: 0.76rem; font-weight: 600; color: var(--bg); background: var(--lime);
+      padding: 9px 20px; border-radius: 100px; }
+
+    .hero { min-height: 100svh; min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 58px 20px 52px; position: relative; overflow: hidden; }
+    .hero-img { position: absolute; inset: 0; z-index: 0; }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-img::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,7,7,0.92) 0%, rgba(7,7,7,0.4) 55%, rgba(7,7,7,0.15) 100%); }
+    .hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .hero-tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--lime); margin-bottom: 20px; }
+    .hero-h1 { font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(3.2rem, 12vw, 5.5rem); line-height: 0.92; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .hero-sub { font-size: clamp(0.95rem, 2.5vw, 1.1rem); color: var(--fg2);
+      font-weight: 300; line-height: 1.6; max-width: 480px; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-lime { display: inline-block; padding: 14px 28px; background: var(--lime);
+      color: #070707; font-weight: 600; font-size: 0.85rem; border-radius: 100px; }
+    .btn-ghost { display: inline-block; padding: 14px 28px; border: 1px solid var(--border);
+      color: var(--fg); font-weight: 500; font-size: 0.85rem; border-radius: 100px; }
+
+    section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+    .sect-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--lime); margin-bottom: 16px; }
+    .sect-h2 { font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .sect-p { color: var(--fg2); font-weight: 300; line-height: 1.7;
+      font-size: clamp(0.95rem, 2vw, 1.05rem); max-width: 640px; }
+
+    .full-img { width: 100%; overflow: hidden; border-radius: var(--r); background: var(--s2); }
+    .full-img img { aspect-ratio: 16/9; object-fit: cover; transition: transform 0.6s ease; }
+    .full-img:hover img { transform: scale(1.03); }
+
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+    .detail-card { background: var(--s1); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .detail-card img { aspect-ratio: 4/3; object-fit: cover; }
+    .detail-card-body { padding: 20px; }
+    .detail-card-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    .detail-card-desc { color: var(--fg2); font-size: 0.85rem; line-height: 1.6; }
+
+    .ctx-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px;
+      background: var(--border); border-radius: var(--r); overflow: hidden; margin-top: 48px; }
+    .ctx-item { background: var(--s1); padding: 28px 24px; }
+    .ctx-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--lime); margin-bottom: 6px; }
+    .ctx-label { font-size: 0.78rem; color: var(--fg3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .ctx-val { font-weight: 500; font-size: 0.92rem; }
+
+    .ti-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .ti-img { border-radius: var(--r); overflow: hidden; }
+    .ti-img img { aspect-ratio: 3/4; object-fit: cover; }
+
+    .cta-section { background: var(--s1); border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border); padding: 80px 20px; text-align: center; }
+    .cta-eyebrow { display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; color: var(--fg3); margin-bottom: 20px; }
+    .cta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+    .cta-h2 { font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.05; margin-bottom: 16px; }
+    .cta-sub { color: var(--fg2); font-size: 1rem; margin-bottom: 36px; }
+
+    footer { padding: 32px 20px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .f-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; }
+    .f-copy { font-size: 0.78rem; color: var(--fg3); }
+
+    html[data-js] [data-reveal] { opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease; }
+    html[data-js] [data-reveal].visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      section { padding: 60px 20px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .ctx-grid { grid-template-columns: 1fr 1fr; }
+      .ti-row { grid-template-columns: 1fr; }
+      .ti-img { order: -1; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="n-logo"><span class="n-dot"></span>Nord Studio</a>
+    <a href="index.html#contact" class="n-cta">Book a Free Call</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1400&q=85" alt="Nomad Gear adventure" loading="eager" />
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">Portfolio — Nomad Gear</div>
+      <h1 class="hero-h1">Gear up.<br>Go further.</h1>
+      <p class="hero-sub">A rugged e-commerce experience built for adventure seekers. Conversion-focused product pages, immersive brand storytelling, and a mobile-first checkout that reduced cart abandonment by 34%.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-lime">See the Work</a>
+        <a href="index.html" class="btn-ghost">← Back to Nord</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="context" data-reveal>
+    <div class="sect-label">The Brief</div>
+    <h2 class="sect-h2">Adventure brand. Digital reinvention.</h2>
+    <p class="sect-p">Nomad Gear had the products. They had the audience. What they lacked was a digital presence that matched their spirit. Their old Shopify theme felt generic — nothing like the untamed landscapes their customers lived for. We rebuilt it from scratch.</p>
+    <div class="ctx-grid">
+      <div class="ctx-item">
+        <div class="ctx-num">34%</div>
+        <div class="ctx-label">Reduction</div>
+        <div class="ctx-val">Cart abandonment</div>
+      </div>
+      <div class="ctx-item">
+        <div class="ctx-num">2.8×</div>
+        <div class="ctx-label">Increase</div>
+        <div class="ctx-val">Mobile conversions</div>
+      </div>
+      <div class="ctx-item">
+        <div class="ctx-num">5 days</div>
+        <div class="ctx-label">Timeline</div>
+        <div class="ctx-val">First concepts</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding: 0 20px; max-width: 1100px; margin: 0 auto;" data-reveal>
+    <div class="full-img">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=82" alt="Nomad Gear homepage" />
+    </div>
+  </div>
+
+  <section id="work" data-reveal>
+    <div class="sect-label">Design Details</div>
+    <h2 class="sect-h2">Built for the trail.</h2>
+    <p class="sect-p">Every screen designed to inspire action — whether that's adding to cart or planning the next expedition.</p>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=80" alt="Product detail page" />
+        <div class="detail-card-body">
+          <div class="detail-card-title">Product Pages</div>
+          <div class="detail-card-desc">Immersive imagery with specs, reviews, and a frictionless add-to-cart flow.</div>
+        </div>
+      </div>
+      <div class="detail-card">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80" alt="Mobile checkout" />
+        <div class="detail-card-body">
+          <div class="detail-card-title">Mobile Checkout</div>
+          <div class="detail-card-desc">One-page checkout optimized for thumb navigation. 34% fewer drop-offs.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal>
+    <div class="ti-row">
+      <div>
+        <div class="sect-label">The Approach</div>
+        <h2 class="sect-h2">Performance meets wilderness.</h2>
+        <p class="sect-p" style="margin-bottom:20px;">We led with cinematic photography and let the product speak. Navigation is minimal so nothing competes with what Nomad Gear does best — making gear that performs.</p>
+        <p class="sect-p">The typography system uses bold condensed weight for headings with generous whitespace — a nod to trail maps and expedition notebooks.</p>
+      </div>
+      <div class="ti-img">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=82" alt="Brand details" />
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <div class="cta-eyebrow"><span class="cta-dot"></span>Now taking enquiries</div>
+    <h2 class="cta-h2">Ready for a site<br>like this?</h2>
+    <p class="cta-sub">Let's build something you're proud to share.</p>
+    <a href="index.html#contact" class="btn-lime">Book a Free Strategy Call</a>
+  </div>
+
+  <footer>
+    <div class="f-logo">Nord Studio</div>
+    <div class="f-copy">© 2025 Nord Studio. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.documentElement.setAttribute('data-js','1');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
